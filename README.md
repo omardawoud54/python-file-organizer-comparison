@@ -1,8 +1,22 @@
-Smart File Organizer: os vs pathlibA Python-based utility to automatically organize files into categorized folders (Images, Docs, Videos, etc.). This project serves as a practical comparison between the legacy os module and the modern pathlib module.📌 OverviewWhen I started this project, I wanted to understand the evolution of file handling in Python. I implemented the same logic using two different approaches to see which one is more efficient and readable.⚖️ Comparison: os vs pathlibFeatureos module (Legacy)pathlib module (Modern)PhilosophyPath-as-string approach.Path-as-object approach.ReadabilityCan be verbose and messy with os.path.join.Clean and intuitive with the / operator.FunctionalityRequires separate functions for checking, joining, and making dirs.Methods are built directly into the path object.IntroductionAvailable since Python's early days.Introduced in Python 3.4 (The "Pythonic" way).🔍 Key Code Differences1. Handling Directory CreationIn the os version, we have to manually check if a path exists before creating it:def make_folder(name):
-    if not os.path.exists(name):
-        os.mkdir(name)
-In the pathlib version, we can use a single robust flag:def make_folder(name):
-    name.mkdir(exist_ok=True)
-2. Path Concatenationos uses a function-heavy syntax:new_file_path = os.path.join(category_path, f)
-pathlib uses the division operator for a much cleaner look:new_file_path = category_path / f.name
-🛠️ How to UseClone the repository.Run smart_file_organizer_os.py for the legacy implementation.Run smart_file_orginizer_pathlib.py for the modern implementation.Provide the directory path you wish to organize when prompted.🎓 ConclusionAfter building both versions, I found that pathlib makes the code significantly more maintainable and easier to read. It treats files and folders as real objects rather than just strings of text.Created as part of my Python learning journey.
+
+# Python File Organizer Comparison
+
+A two projects show the the diffrences between two libraries, os and pathlib libraries
+
+
+## Documentation and Resources
+
+- [OS geeksforgeeks turorials](https://www.geeksforgeeks.org/python/os-module-python-examples/)
+
+- [PathLib geeksforgeeks turorials](https://www.geeksforgeeks.org/python/pathlib-module-in-python/)
+
+- [PathLib tutorial from Corey Schafer](https://www.youtube.com/watch?v=yxa-DJuuTBI)
+## facts
+- do you know that pathlib introduced in Python 3.4
+- pathlib revolutionized file handling by treating paths as objects rather than strings
+- pathlib is largely meant to replace os.path and is now the recommended standard for Python 3
+- You can use os.getlogin() to see your username.
+## Authors
+
+- [@omardawoud54](https://www.github.com/omardawoud54)
+
